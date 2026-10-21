@@ -1,0 +1,16 @@
+{
+  "features": [
+    {
+      "id": "feat-001",
+      "name": "初始化项目 Harness",
+      "description": "配置项目身份、受管路径、验证命令和首个真实功能清单。",
+      "dependencies": [],
+      "status": "in-progress",
+      "evidence": "",
+      "verification": [
+        "python -m unittest discover -s tests -p test_harness.py -v",
+        "bash init.sh"
+      ]
+    }
+  ]
+}

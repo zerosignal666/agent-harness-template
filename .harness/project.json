@@ -1,0 +1,39 @@
+{
+  "project_id": "harness工程优化版",
+  "edition": "template",
+  "harness_version": 2,
+  "template_mode": true,
+  "environment_checks": [
+    {
+      "name": "git",
+      "command": ["git", "--version"],
+      "optional": true
+    }
+  ],
+  "managed": {
+    "root_files": [
+      ".gitignore",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "README.md",
+      "feature_list.json",
+      "feature_list.schema.json",
+      "init.sh",
+      "init.ps1",
+      ".harness/project.json"
+    ],
+    "directories": ["src", "app", "lib", "tests", "scripts", "docs", "rules", "config", "examples"],
+    "suffixes": [],
+    "exclude_directories": [
+      ".git", ".harness/runs", "node_modules", "vendor", "dist", "build",
+      "target", "bin", "obj", ".venv", "venv", "__pycache__"
+    ]
+  },
+  "checks": [
+    {
+      "name": "harness-self-test",
+      "command": ["{harness_python}", "-m", "unittest", "discover", "-s", "tests", "-p", "test_harness.py", "-v"],
+      "env": {}
+    }
+  ]
+}
